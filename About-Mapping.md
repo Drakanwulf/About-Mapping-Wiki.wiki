@@ -12,7 +12,7 @@ Each entity table entry (Maps, Zones, and POIs) is identified by its type. While
 # The Map Layer
 Is the highest level in the hierarchy. LibGPS2 and MapTables are the library and support add-ons for this layer.
 
-Maps are assigned unique Indexes and unique Identifiers. Both are used to access Maps; however, where Map Indexes are consecutive and range from 1 through n (See the "GetNumMaps()" API function), Map Identifiers are not consecutive; they are sparse because there are gaps among their numerical values. The gaps are there because Map Identifiers refer to fixed relationships between root and area maps and to their resource Tiles. The only difference between a root (parent?) map and an area (child?) map is that multiple area maps can be nested within a root map.
+Map table entries are assigned unique Indexes or unique Identifiers. Both are used to access Maps. However, where Map Indexes are consecutive and range from 1 through n (See the "GetNumMaps()" API function), Map Identifiers are not consecutive. Map Identifier values are sparse indices because there are gaps among their numbers. The numeric gaps are there because Map Identifiers refer to fixed relationships between root and area maps, and to their resource Tiles. The only difference between a root (parent?) map and an area (child?) map is that multiple area maps can be nested within a root map.
 
 When the game was first released, there was but one root map and its name was "Tamriel". The Tamriel map was, and remains, mapIndex #1 because it was the first World Map. Now, however, there are four root maps and these four root maps are all located on or within the current World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24). 
 
@@ -43,11 +43,22 @@ As of Elsweyr (100027), there are no game API functions visible to the add-on de
 # The Zone Layer
 Is the bridge layer between Maps and POIs in the hierarchy. LibGPS2 and ZoneTables are the library and support add-ons for this layer.
 
-Zones are assigned unique Indexes and unique Identifiers. Indexes are used to access Zones and their nested POI locations; Identifiers are used to identify Parent Zones and to nest their Child Zones within their respective Parent. The only difference between a Parent Zone and a Child Zone is that multiple Child Zones can be nested within a Parent Zone just as multiple Maps can be nested within a root map.
+Zone table entries are assigned unique Indexes or unique Identifiers. Both are used to access Zones. However, unlike Maps, neither Zone Indexes nor Zone Identifiers contain consecutive numbers; rather, both contain sparse indices with gaps among their numbers. The numeric gaps are there because not every Map has a corresponding Zone, because there are far more zones than there are Maps (e.g. 748 zones versus 36 maps in Elsweyr), and because Zone Identifiers refer to fixed relationships between parent and child zones, and to their resource Tiles.
 
-The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have no or several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve the POI information from the game's tables by using a zoneIndex along with a poiIndex.
+Zone Indexes are used to access Zones and their nested POI locations. Zone Identifiers are used to identify Parent Zones and to nest Child Zones within their respective Parent. The only difference between a parent and a child zone is that multiple child zones can be nested within a parent zone just as multiple area maps can be nested within a root map.
 
-Unfortunately, the Parent/Child relationship information is retrieved from the game's tables by using zoneIdentifiers (zoneIds) for both categories; however, the game provides API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes. If you were to diagram the Zone Layer today, the two diagrams would look like this:
+The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve POI information from the game's Zone tables by using a zoneIndex along with a poiIndex.
+
+Unfortunately, the Parent/Child Zone relationships are retrieved from the game's tables by using Zone Identifiers (zoneIds) for both categories; however, the game does provide API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes.
+
+This structural conflict leads to two hierarchy tables for the Zone layer. The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Layer today, the diagram would look like this:
+1. Zone Maps which contain:
+2. POI Location 
+1. "The Aurbis" map (the World Map) which contains:
+2. The four root (parent?) maps: the "Artaeum" map, the "Clockwork City" map, the "Cold Harbour" map, and the "Tamriel" map which contain:
+3. The remaining (child?) Area maps.
+## Map Characteristics
+
 
 * World Map: "The Aurbis", mapIndex #24, the current World Map.
 	Does not have an equivalent Parent Zone.
