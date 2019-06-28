@@ -1,4 +1,3 @@
-# About Mapping
 If you do not know how the game maps areas and location points, you may wish to read this section to gain a better understanding of what the game's API mapping functions do and how they interact with mapping library and support add-ons like LibGPS2, MapTables, ZoneTables, POITables, and QuestTables.
 
 # Overview
