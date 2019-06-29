@@ -47,13 +47,14 @@ Zone table entries are assigned unique Indexes or unique Identifiers. Both are u
 
 Zone Indexes are used to access Zones and their nested POI locations. Zone Identifiers are used to identify Parent Zones and to nest Child Zones within their respective Parent. The only difference between a parent and a child zone is that multiple child zones can be nested within a parent zone just as multiple area maps can be nested within a root map.
 
-The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve POI information from the game's Zone tables by using a zoneIndex along with a poiIndex.
+The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve POI information from the game's Zone tables by using a Zone Index along with a POI Index.
 
 Unfortunately, the Parent/Child Zone relationships are retrieved from the game's tables by using Zone Identifiers (zoneIds) for both categories; however, the game does provide API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes.
 
-This structural conflict leads to two hierarchy tables for the Zone layer. The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Layer today, the diagram would look like this:
-1. Zone Maps which contain:
-2. POI Location 
+This structural conflict causes ZoneTables to use two hierarchy tables for the Zone layer. The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Hierarchy today, the diagram would look like this:
+1. Zone information which contains:
+2. Optional POI information
+  
 1. "The Aurbis" map (the World Map) which contains:
 2. The four root (parent?) maps: the "Artaeum" map, the "Clockwork City" map, the "Cold Harbour" map, and the "Tamriel" map which contain:
 3. The remaining (child?) Area maps.
