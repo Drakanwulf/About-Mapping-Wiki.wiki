@@ -51,27 +51,26 @@ The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may no
 
 Unfortunately, the Parent/Child Zone relationships are retrieved from the game's tables by using Zone Identifiers (zoneIds) for both categories; however, the game does provide API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes. This structural conflict causes ZoneTables to use two hierarchy tables for the Zone layer.
 
-The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Hierarchy today, the diagram would look like this:
+The first hierarchy table provides rapid access to POI Layer information and since the location entries in each POI layer reside solely within a single zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Hierarchy today, the diagram would look like this:
 1. Zone information which contains:
 2. Optional POI information
 ## Zone Characteristics
-1. Zone information:
-	* Zone Names.
-	* Zone Identifier conversions to link this zone to its corresponding entry in the Zone Hierarchy table.
-	* Location coordinates for the top left corner of this Zone.
+1. Zone level:
+	* Names
+	* Zone Identifier conversions link this zone to its corresponding entry in the Zone Hierarchy table.
+	* Location coordinates
 	* The number of POI locations in this zone. This number can be zero (0).
-2. Optional POI information:
-	* POI Names.
-	* POI levels.
-	* POI Starting Text.
-	* POI Ending Text.
-	* POI pin types define a POI's type and function.
-	* POI icon names of graphical files (icon.dds) for display in zones or on maps.
-	* Local POI location coordinates as specified by the game
-	* Local POI location coordinates as calculated by LibGPS2
-	* POI state/status booleans
+2. POI level:
+	* Names
+	* levels
+	* descriptions
+	* text fields
+	* types
+	* pin types
+	* local location coordinates
+	* boolean state/status settings 
 
-The second is to define the hierarchical relationships between Maps, Parent Zones and their Child Zones. Because it deals with Map Indexes and Zone Identifiers, this table cares everything about Maps and all relationships between Parent Zones, Child Zones, and Maps. If you were to diagram the Parent/Child Zone Hierarchy today, the diagram would look like this:
+The second hierarchy table is to define the hierarchical relationships between Maps, Parent Zones and their Child Zones. Because it deals with Map Indexes and Zone Identifiers, this table cares everything about Maps and all relationships between Parent Zones, Child Zones, and Maps. If you were to diagram the Parent/Child Zone Hierarchy today, the diagram would look like this:
 
 
 * World Map: "The Aurbis", mapIndex #24, the current World Map.
@@ -98,6 +97,7 @@ The POI Layer is where all the fun stuff like dungeons, towns, castles, keeps, f
 The distinguishing features of a POI table entry are: local (i.e. normalized) location (XY) coordinates; POI typing so you can tell a dungeon from an achievement, a house or a wayshrine; and POI pin typing to further clarify the content of a POI entry.
 
 1. Zone information:
+	* Every zone is located within a Map because every zone is either a parent or is a child nested within a parent.
 	* Zone Names.
 	* Zone Identifier conversions to link this zone to its corresponding entry in the Zone Hierarchy table.
 	* Location coordinates for the top left corner of this Zone.
