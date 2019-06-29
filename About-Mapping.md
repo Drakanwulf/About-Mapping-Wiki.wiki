@@ -49,16 +49,29 @@ Zone Indexes are used to access Zones and their nested POI locations. Zone Ident
 
 The wrinkle in the Zone Layer is that both Parent and Child Zones may, or may not, have several Point Of Interest (POI) locations attached to them. The game provides API functions to retrieve POI information from the game's Zone tables by using a Zone Index along with a POI Index.
 
-Unfortunately, the Parent/Child Zone relationships are retrieved from the game's tables by using Zone Identifiers (zoneIds) for both categories; however, the game does provide API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes.
+Unfortunately, the Parent/Child Zone relationships are retrieved from the game's tables by using Zone Identifiers (zoneIds) for both categories; however, the game does provide API functions to convert Zone Indexes to Identifiers and Zone Identifiers to Indexes. This structural conflict causes ZoneTables to use two hierarchy tables for the Zone layer.
 
-This structural conflict causes ZoneTables to use two hierarchy tables for the Zone layer. The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Hierarchy today, the diagram would look like this:
+The first is for rapid access to POI Layer information and since each POI layer resides solely within a single Zone, this table cares nothing about Maps or any relationships between Zones and Maps. If you were to diagram the Zone/POI Hierarchy today, the diagram would look like this:
 1. Zone information which contains:
 2. Optional POI information
-  
-1. "The Aurbis" map (the World Map) which contains:
-2. The four root (parent?) maps: the "Artaeum" map, the "Clockwork City" map, the "Cold Harbour" map, and the "Tamriel" map which contain:
-3. The remaining (child?) Area maps.
-## Map Characteristics
+## Zone Characteristics
+1. Zone information:
+	* Zone Names.
+	* Zone Identifier conversions to link this zone to its corresponding entry in the Zone Hierarchy table.
+	* Location coordinates for the top left corner of this Zone.
+	* The number of POI locations in this zone. This number can be zero (0).
+2. Optional POI information:
+	* POI Names.
+	* POI levels.
+	* POI Starting Text.
+	* POI Ending Text.
+	* POI pin types define a POI's type and function.
+	* POI icon names of graphical files (icon.dds) for display in zones or on maps.
+	* Local POI location coordinates as specified by the game
+	* Local POI location coordinates as calculated by LibGPS2
+	* POI state/status booleans
+
+The second is to define the hierarchical relationships between Maps, Parent Zones and their Child Zones. Because it deals with Map Indexes and Zone Identifiers, this table cares everything about Maps and all relationships between Parent Zones, Child Zones, and Maps. If you were to diagram the Parent/Child Zone Hierarchy today, the diagram would look like this:
 
 
 * World Map: "The Aurbis", mapIndex #24, the current World Map.
@@ -83,3 +96,20 @@ As of Elsweyr (100027), there are no game API functions to retrieve this hierarc
 The POI Layer is where all the fun stuff like dungeons, towns, castles, keeps, farms, and mines are located. POI layer locations are also where the game's quest givers are sited. QuestTables is the support add-on for this layer.
 
 The distinguishing features of a POI table entry are: local (i.e. normalized) location (XY) coordinates; POI typing so you can tell a dungeon from an achievement, a house or a wayshrine; and POI pin typing to further clarify the content of a POI entry.
+
+1. Zone information:
+	* Zone Names.
+	* Zone Identifier conversions to link this zone to its corresponding entry in the Zone Hierarchy table.
+	* Location coordinates for the top left corner of this Zone.
+	* The number of POI locations in this zone. This number can be zero (0).
+2. Optional POI information:
+	* POI Names.
+	* POI levels.
+	* POI Starting Text.
+	* POI Ending Text.
+	* POI pin types define a POI's type and function.
+	* POI icon names of graphical files (icon.dds) for display in zones or on maps.
+	* Local POI location coordinates as specified by the game
+	* Local POI location coordinates as calculated by LibGPS2
+	* POI state/status booleans
+
